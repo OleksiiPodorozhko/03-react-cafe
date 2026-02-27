@@ -1,16 +1,32 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import { toast, Toaster } from 'react-hot-toast';
+import SearchBar from '../SearchBar/SearchBar.tsx';
+import { getMovies } from '../../services/movieService.ts';
+import type { Movie } from '../../types/movie.ts';
 
 export default function App() {
-  // toast('Hello World');
+  const onSubmit = async (formData: FormData) => {
+   try {
+     const query = formData.get('query') as string;
+
+     const movies = await getMovies(query);
+
+     if (movies.length === 0) {
+       toast.error("No movies found for your request.");
+     }
+
+     console.log(movies);  //TODO whats next?
+   } catch (error) {
+     toast.error("Something went wrong!")
+   }
+  };
 
   return (
     <>
       <div>
         <Toaster />
       </div>
+      <SearchBar onSubmit={onSubmit} />
     </>
   );
 }

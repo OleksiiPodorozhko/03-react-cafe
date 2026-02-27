@@ -4,8 +4,6 @@ import { createRoot } from 'react-dom/client'
 import App from './components/App/App.tsx'
 import { getMovies } from './services/movieService.ts';
 
-// console.log(await getMovies('batman'));
-
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
