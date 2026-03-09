@@ -2,7 +2,7 @@ import css from "./MovieGrid.module.css"
 import type { Movie } from '../../types/movie.ts';
 
 interface MovieGridProps {
-  onSelect: () => void;
+  onSelect: (movie: Movie) => void;
   movies: Movie[];
 }
 
@@ -11,7 +11,7 @@ export default function MovieGrid({ onSelect, movies }: MovieGridProps) {
     <ul className={css.grid}>
       {movies.map((movie) => {
         return (
-          <li key={movie.id}>
+          <li key={movie.id} onClick={() => onSelect(movie)}>
             <div className={css.card}>
               <img
                 className={css.image}

@@ -6,17 +6,27 @@ import type { Movie } from '../../types/movie.ts';
 import MovieGrid from '../MovieGrid/MovieGrid.tsx';
 import Loader from '../Loader/Loader.tsx';
 import ErrorMessage from '../ErrorMessage/ErrorMessage.tsx';
+import MovieModal from '../MovieModal/MovieModal.tsx';
 
 export default function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
+  const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
+
+  const openModal = (movie: Movie) => {
+    setSelectedMovie(movie);
+  }
+  const closeModal = () => setSelectedMovie(null);
 
   const onSubmit = async (formData: FormData) => {
     try {
       setIsLoading(true);
       setIsError(false);
       const query = formData.get('query') as string;
+
+      //TODO temp
+      // await new Promise(resolve => setTimeout(resolve, 1000));
 
       const movies = await getMovies(query);
 
@@ -33,8 +43,6 @@ export default function App() {
     }
   };
 
-  const onSelectMovie = () => {};
-
   return (
     <>
       <div>
@@ -46,9 +54,10 @@ export default function App() {
       ) : isError ? (
         <ErrorMessage />
       ) : (
-        movies.length > 0 && (
-          <MovieGrid onSelect={onSelectMovie} movies={movies} />
-        )
+        movies.length > 0 && <MovieGrid onSelect={openModal} movies={movies} />
+      )}
+      {selectedMovie && (
+        <MovieModal movie={selectedMovie} onClose={closeModal} />
       )}
     </>
   );
