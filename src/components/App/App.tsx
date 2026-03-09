@@ -19,11 +19,10 @@ export default function App() {
   }
   const closeModal = () => setSelectedMovie(null);
 
-  const onSubmit = async (formData: FormData) => {
+  const onSubmit = async (query: string) => {
     try {
       setIsLoading(true);
       setIsError(false);
-      const query = formData.get('query') as string;
 
       //TODO temp
       // await new Promise(resolve => setTimeout(resolve, 1000));

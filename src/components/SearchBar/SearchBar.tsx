@@ -3,7 +3,7 @@ import { toast } from 'react-hot-toast';
 
 
 interface SearchBarProps {
-  onSubmit: (formData: FormData) => Promise<void>;
+  onSubmit: (query: string) => Promise<void>;
 }
 
 export default function SearchBar({ onSubmit }: SearchBarProps) {
@@ -15,7 +15,7 @@ export default function SearchBar({ onSubmit }: SearchBarProps) {
       return;
     }
 
-    await onSubmit(formData);
+    await onSubmit(query);
   }
 
   return (
